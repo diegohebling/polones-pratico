@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Phrase content lives in `src/data/phrases.ts` as plain data (no React, no icons); category icons map by slug in `src/components/CategoryIcon.tsx`. Why: data stays testable and reusable.
+- Favorites are browser-only (`src/lib/favorites.ts`, localStorage through `useSyncExternalStore`); no backend, no accounts. Why: the app must work without sign-in.
+- Anything depending on the device (date, localStorage, speechSynthesis) runs after hydration or in event handlers. Why: pages are server-rendered.
