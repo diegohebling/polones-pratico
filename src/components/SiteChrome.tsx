@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Crown, Heart, House } from "lucide-react";
 
+import { LegalLinks } from "./LegalPage";
+
 const nav = [
   { to: "/", label: "Início", icon: House, exact: true },
   { to: "/favoritos", label: "Favoritos", icon: Heart, exact: false },
@@ -67,6 +69,7 @@ export function SiteFooter() {
         Ferramenta automática, sem atendimento humano. As pronúncias são aproximadas e os favoritos
         ficam salvos só neste navegador.
       </p>
+      <LegalLinks className="mt-3" />
     </footer>
   );
 }

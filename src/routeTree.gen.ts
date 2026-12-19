@@ -12,6 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PremiumConteudoRouteImport } from './routes/premium-conteudo'
+import { Route as PremiumSucessoRouteImport } from './routes/premium-sucesso'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ReembolsoRouteImport } from './routes/reembolso'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +34,31 @@ const PremiumRoute = PremiumRouteImport.update({
   path: '/premium',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PremiumConteudoRoute = PremiumConteudoRouteImport.update({
+  id: '/premium-conteudo',
+  path: '/premium-conteudo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumSucessoRoute = PremiumSucessoRouteImport.update({
+  id: '/premium-sucesso',
+  path: '/premium-sucesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReembolsoRoute = ReembolsoRouteImport.update({
+  id: '/reembolso',
+  path: '/reembolso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
   id: '/categoria/$slug',
   path: '/categoria/$slug',
@@ -39,12 +69,22 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
   '/premium': typeof PremiumRoute
+  '/premium-conteudo': typeof PremiumConteudoRoute
+  '/premium-sucesso': typeof PremiumSucessoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/termos': typeof TermosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
   '/premium': typeof PremiumRoute
+  '/premium-conteudo': typeof PremiumConteudoRoute
+  '/premium-sucesso': typeof PremiumSucessoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/termos': typeof TermosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesById {
@@ -52,20 +92,58 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
   '/premium': typeof PremiumRoute
+  '/premium-conteudo': typeof PremiumConteudoRoute
+  '/premium-sucesso': typeof PremiumSucessoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/termos': typeof TermosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/favoritos' | '/premium' | '/categoria/$slug'
+  fullPaths:
+    | '/'
+    | '/favoritos'
+    | '/premium'
+    | '/premium-conteudo'
+    | '/premium-sucesso'
+    | '/privacidade'
+    | '/reembolso'
+    | '/termos'
+    | '/categoria/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/favoritos' | '/premium' | '/categoria/$slug'
-  id: '__root__' | '/' | '/favoritos' | '/premium' | '/categoria/$slug'
+  to:
+    | '/'
+    | '/favoritos'
+    | '/premium'
+    | '/premium-conteudo'
+    | '/premium-sucesso'
+    | '/privacidade'
+    | '/reembolso'
+    | '/termos'
+    | '/categoria/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/favoritos'
+    | '/premium'
+    | '/premium-conteudo'
+    | '/premium-sucesso'
+    | '/privacidade'
+    | '/reembolso'
+    | '/termos'
+    | '/categoria/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritosRoute: typeof FavoritosRoute
   PremiumRoute: typeof PremiumRoute
+  PremiumConteudoRoute: typeof PremiumConteudoRoute
+  PremiumSucessoRoute: typeof PremiumSucessoRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  ReembolsoRoute: typeof ReembolsoRoute
+  TermosRoute: typeof TermosRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
 }
 
@@ -92,6 +170,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PremiumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/premium-conteudo': {
+      id: '/premium-conteudo'
+      path: '/premium-conteudo'
+      fullPath: '/premium-conteudo'
+      preLoaderRoute: typeof PremiumConteudoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium-sucesso': {
+      id: '/premium-sucesso'
+      path: '/premium-sucesso'
+      fullPath: '/premium-sucesso'
+      preLoaderRoute: typeof PremiumSucessoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reembolso': {
+      id: '/reembolso'
+      path: '/reembolso'
+      fullPath: '/reembolso'
+      preLoaderRoute: typeof ReembolsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categoria/$slug': {
       id: '/categoria/$slug'
       path: '/categoria/$slug'
@@ -106,6 +219,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritosRoute: FavoritosRoute,
   PremiumRoute: PremiumRoute,
+  PremiumConteudoRoute: PremiumConteudoRoute,
+  PremiumSucessoRoute: PremiumSucessoRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  ReembolsoRoute: ReembolsoRoute,
+  TermosRoute: TermosRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -3,7 +3,9 @@ import { Heart } from "lucide-react";
 
 import { PhraseList } from "@/components/PhraseList";
 import { allPhrases } from "@/data/phrases";
+import { premiumPhrases } from "@/data/premium";
 import { useFavorites } from "@/lib/favorites";
+import { usePremium } from "@/lib/premium";
 
 const description = "Suas frases em polonês favoritas, salvas neste navegador para abrir rápido.";
 
@@ -23,7 +25,9 @@ export const Route = createFileRoute("/favoritos")({
 
 function FavoritesPage() {
   const favorites = useFavorites();
-  const phrases = allPhrases.filter((p) => favorites.includes(p.id));
+  const premium = usePremium();
+  const pool = premium ? [...allPhrases, ...premiumPhrases] : allPhrases;
+  const phrases = pool.filter((p) => favorites.includes(p.id));
 
   return (
     <main className="mx-auto max-w-3xl px-4 pt-8">

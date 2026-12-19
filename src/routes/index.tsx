@@ -154,10 +154,10 @@ function Index() {
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 text-sm font-medium text-sun-foreground">
                     <Crown className="size-4 shrink-0" aria-hidden="true" />
-                    Premium · em breve
+                    Premium
                   </span>
                   <span className="mt-1 block font-display text-lg font-semibold text-foreground">
-                    Versão completa por 29 zł, pagamento único
+                    Frases extras e diálogos por 29 zł, pagamento único
                   </span>
                 </span>
                 <ArrowRight className="size-5 shrink-0 text-sun-foreground" aria-hidden="true" />
