@@ -1,13 +1,15 @@
-import { Copy, Heart, Maximize2, Volume2 } from "lucide-react";
+import { Copy, Heart, Maximize2, Share2, Volume2 } from "lucide-react";
 import { toast } from "sonner";
 
 import type { Phrase } from "@/data/phrases";
 import { toggleFavorite } from "@/lib/favorites";
+import { addRecent } from "@/lib/recents";
+import { sharePhrase } from "@/lib/share";
 import { copyText, speakPolish } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 const actionClass =
-  "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg text-xs font-medium text-secondary-foreground transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-5 [&_svg]:shrink-0";
 
 export function PhraseCard({
   phrase,
@@ -27,7 +29,10 @@ export function PhraseCard({
     >
       <button
         type="button"
-        onClick={() => onShow(phrase)}
+        onClick={() => {
+          addRecent(phrase.id);
+          onShow(phrase);
+        }}
         aria-label={`Mostrar em tela cheia: ${phrase.pl}`}
         className="group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-3 px-4 pt-4 pb-3 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
@@ -55,13 +60,24 @@ export function PhraseCard({
         />
       </button>
       <div className="flex gap-1 border-t border-border px-2 py-1.5">
-        <button type="button" className={actionClass} onClick={() => speakPolish(phrase.pl)}>
+        <button
+          type="button"
+          className={actionClass}
+          onClick={() => {
+            addRecent(phrase.id);
+            speakPolish(phrase.pl);
+          }}
+        >
           <Volume2 aria-hidden="true" />
           Ouvir
         </button>
         <button type="button" className={actionClass} onClick={() => void copyText(phrase.pl)}>
           <Copy aria-hidden="true" />
           Copiar
+        </button>
+        <button type="button" className={actionClass} onClick={() => void sharePhrase(phrase)}>
+          <Share2 aria-hidden="true" />
+          Compartilhar
         </button>
         <button
           type="button"

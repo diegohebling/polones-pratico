@@ -286,3 +286,13 @@ export function phraseOfTheDay(date: Date): Phrase {
   if (!phrase) throw new Error("Sem frases cadastradas");
   return phrase;
 }
+
+/** Atalhos da tela inicial: cada um abre a categoria gratuita correspondente. */
+export const quickSituations = [
+  { slug: "transporte", label: "Tram e ônibus" },
+  { slug: "mercado-e-compras", label: "Mercado" },
+  { slug: "medico-e-farmacia", label: "Farmácia e médico" },
+  { slug: "trabalho", label: "Trabalho" },
+  { slug: "reparticao-e-documentos", label: "Repartição e documentos" },
+  { slug: "emergencia", label: "Emergência" },
+] as const;

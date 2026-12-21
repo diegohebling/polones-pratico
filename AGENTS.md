@@ -35,3 +35,5 @@ use the editor.
 - Favorites are browser-only (`src/lib/favorites.ts`, localStorage through `useSyncExternalStore`); no backend, no accounts. Why: the app must work without sign-in.
 - Anything depending on the device (date, localStorage, speechSynthesis) runs after hydration or in event handlers. Why: pages are server-rendered.
 - Premium is bought through the Stripe Payment Link in `src/lib/premium.ts` and unlocked by a device-local flag set on `/premium-sucesso`; no Stripe secret, no server check, and free phrases in `src/data/phrases.ts` are never gated. Why: the owner chose a no-backend, no-account sale.
+- Home-screen install is manifest-only (`public/manifest.webmanifest` + icons in `public/`); no service worker. Why: the owner wants install without risking stale or broken loading.
+- Recently viewed phrases (`src/lib/recents.ts`) and the install hint flag are browser-only, like favorites. Why: no accounts, no backend.
