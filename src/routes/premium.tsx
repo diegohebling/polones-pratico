@@ -15,8 +15,8 @@ const EXTRA = premiumPhrases.length;
 const DIALOGUES = premiumDialogues.length;
 const TOTAL = FREE + EXTRA;
 
-const title = `Premium: ${TOTAL} frases e ${DIALOGUES} diálogos por 29 zł — Polonês Prático`;
-const description = `Premium do Polonês Prático por 29 zł: pagamento único, sem mensalidade, com BLIK, cartão ou Apple Pay. Mais ${EXTRA} frases e ${DIALOGUES} diálogos completos em polonês.`;
+const title = `Premium: ${TOTAL} frases, ${DIALOGUES} diálogos e biblioteca de vídeos por 29 zł — Polonês Prático`;
+const description = `Premium do Polonês Prático por 29 zł: pagamento único, sem mensalidade, com BLIK, cartão ou Apple Pay. Mais ${EXTRA} frases, ${DIALOGUES} diálogos completos e a biblioteca de vídeos sem anúncio, com os vídeos novos entrando.`;
 
 export const Route = createFileRoute("/premium")({
   head: () => ({
@@ -40,6 +40,11 @@ type Cell = string | boolean;
 const comparison: { label: string; free: Cell; premium: Cell }[] = [
   { label: "Frases prontas", free: `${FREE}`, premium: `${TOTAL} no total` },
   { label: "Diálogos completos", free: "1 amostra", premium: `${DIALOGUES}` },
+  {
+    label: "Biblioteca de vídeos",
+    free: "1 vídeo de amostra",
+    premium: "Completa, sem anúncio, com os vídeos novos entrando",
+  },
   { label: "Atualizações futuras incluídas", free: false, premium: true },
   { label: `Novas situações: ${situations}`, free: false, premium: true },
   { label: "Pronúncia para brasileiro ler e áudio", free: true, premium: true },
@@ -66,7 +71,7 @@ const faq: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Precisa de conta?",
-    a: "Não. O app não tem conta nem login. O Premium fica ativo no aparelho e no navegador usados no pagamento.",
+    a: "Não precisa. A conta é opcional: ela guarda o Premium pelo e-mail do pagamento, para você ativar e usar em outro aparelho. Sem conta, o Premium continua ativo no aparelho e no navegador usados no pagamento.",
   },
   {
     q: "Funciona no celular?",
@@ -77,8 +82,8 @@ const faq: { q: string; a: ReactNode }[] = [
     a: (
       <>
         Depois do pagamento, a Stripe traz você de volta para o app e o Premium é ativado no
-        aparelho usado no pagamento. Por isso, pague no mesmo celular em que você vai usar o app. Se
-        algo der errado, veja a página de{" "}
+        aparelho usado no pagamento. Para usar em outro aparelho, crie a conta opcional com o mesmo
+        e-mail do pagamento e ative o Premium nela. Se algo der errado, veja a página de{" "}
         <Link to="/reembolso" className="text-primary underline underline-offset-2">
           Reembolso
         </Link>
@@ -115,11 +120,12 @@ function PremiumPage() {
             {active ? "Premium ativo neste aparelho" : "Premium"}
           </span>
           <h1 className="mt-4 font-display text-3xl leading-tight font-semibold text-balance sm:text-4xl">
-            {TOTAL} frases no total e {DIALOGUES} diálogos completos em polonês
+            {TOTAL} frases, {DIALOGUES} diálogos completos e a biblioteca de vídeos em polonês
           </h1>
           <p className="mt-2 text-primary-foreground/85">
-            As {FREE} grátis, mais {EXTRA} frases Premium. Quem compra recebe as próximas frases e
-            diálogos adicionados sem pagar de novo: atualizações incluídas.
+            As {FREE} grátis, mais {EXTRA} frases Premium e a biblioteca completa de vídeos, sem
+            anúncio. Quem compra recebe as próximas frases, diálogos e vídeos adicionados sem pagar
+            de novo: atualizações incluídas.
           </p>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
             <span className="font-display text-5xl font-semibold text-sun">29 zł</span>
@@ -292,7 +298,8 @@ function PremiumPage() {
                 </p>
                 <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
                   Depois de pagar, você volta para o app e o Premium é ativado no aparelho usado no
-                  pagamento. Não há conta nem login: o Premium vale para este aparelho e navegador.
+                  pagamento. A conta é opcional e guarda o Premium pelo e-mail do pagamento, para
+                  usar em outro aparelho.
                 </p>
                 <button
                   type="button"
