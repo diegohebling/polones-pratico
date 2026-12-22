@@ -80,6 +80,7 @@
   --color-sun-soft: var(--sun-soft);
   --color-primary-deep: var(--primary-deep);
   --color-leaf: var(--leaf);
+  --color-gold: var(--gold);
 }
 
 :root {
@@ -118,6 +119,7 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --primary-deep: oklch(0.31 0.07 160);
   --leaf: oklch(0.62 0.12 155);
+  --gold: oklch(0.55 0.115 82);
   --sun: oklch(0.87 0.155 92);
   --sun-foreground: oklch(0.3 0.06 90);
   --sun-soft: oklch(0.972 0.045 98);
@@ -161,9 +163,27 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* Tema dourado: vale quando o Premium está ativo neste aparelho (atributo posto em __root.tsx). */
+[data-premium="on"] {
+  --background: oklch(0.99 0.014 95);
+  --secondary: oklch(0.965 0.035 95);
+  --accent: oklch(0.95 0.05 95);
+  --muted: oklch(0.966 0.016 100);
+  --border: oklch(0.9 0.055 92);
+  --ring: oklch(0.7 0.13 85);
+  --leaf: oklch(0.55 0.115 82);
+  --gradient-hero: linear-gradient(
+    160deg,
+    oklch(0.37 0.08 150) 0%,
+    oklch(0.27 0.055 140) 60%,
+    oklch(0.43 0.09 95) 140%
+  );
+  --shadow-soft: 0 1px 2px oklch(0.3 0.06 90 / 0.05), 0 8px 24px -12px oklch(0.45 0.1 90 / 0.3);
+}
+
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   body {

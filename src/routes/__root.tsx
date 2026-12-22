@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomNav, SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { Toaster } from "../components/ui/sonner";
+import { usePremium } from "../lib/premium";
 
 function NotFoundComponent() {
   return (
@@ -133,11 +134,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // O tema dourado só entra depois que o navegador confirma o Premium deste aparelho.
+  const premium = usePremium();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="min-h-screen bg-background">
+      <div data-premium={premium ? "on" : "off"} className="min-h-screen bg-background">
         <SiteHeader />
         <Outlet />
         <SiteFooter />

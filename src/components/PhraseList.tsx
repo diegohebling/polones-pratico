@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { getCategory, type Phrase } from "@/data/phrases";
+import { getPremiumCategory } from "@/data/premium";
 import { useFavorites } from "@/lib/favorites";
 
 import { PhraseCard } from "./PhraseCard";
@@ -21,7 +22,10 @@ export function PhraseList({
     <>
       <ul className="grid gap-3">
         {phrases.map((phrase) => {
-          const categoryName = showCategory ? getCategory(phrase.categorySlug)?.name : undefined;
+          const categoryName = showCategory
+            ? (getCategory(phrase.categorySlug)?.name ??
+              getPremiumCategory(phrase.categorySlug)?.name)
+            : undefined;
           return (
             <li key={phrase.id}>
               <PhraseCard

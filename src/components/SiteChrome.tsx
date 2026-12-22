@@ -1,5 +1,9 @@
-import { Link } from "@tanstack/react-router";
-import { Crown, Heart, House } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { Crown, Heart, House, Lock, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { usePremium } from "@/lib/premium";
+import { cn } from "@/lib/utils";
 
 import { LegalLinks } from "./LegalPage";
 
@@ -10,9 +14,11 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
+  const premium = usePremium();
+
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto grid h-14 max-w-3xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:grid-cols-[minmax(0,1fr)_auto_auto]">
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
           <span className="truncate font-display text-lg font-semibold text-foreground">
@@ -32,8 +38,76 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <Link
+          to={premium ? "/premium-conteudo" : "/premium"}
+          data-testid="premium-badge"
+          aria-label={premium ? "Premium ativo: abrir conteúdo Premium" : "Premium bloqueado: ver o Premium"}
+          className={cn(
+            "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+            premium
+              ? "bg-sun text-sun-foreground"
+              : "border border-sun bg-sun-soft text-gold hover:bg-sun/40",
+          )}
+        >
+          {premium ? (
+            <Crown className="size-3.5" aria-hidden="true" />
+          ) : (
+            <Lock className="size-3.5" aria-hidden="true" />
+          )}
+          Premium
+        </Link>
       </div>
     </header>
+  );
+}
+
+const BAR_KEY = "polones-pratico:barra-premium";
+
+/** Convite discreto acima da navegação do celular; some para quem é Premium ou fechou nesta sessão. */
+function PremiumBar() {
+  const premium = usePremium();
+  const pathname = useLocation({ select: (l) => l.pathname });
+  // Começa escondida: a sessão só pode ser lida no navegador.
+  const [dismissed, setDismissed] = useState(true);
+
+  useEffect(() => {
+    try {
+      setDismissed(window.sessionStorage.getItem(BAR_KEY) === "fechada");
+    } catch {
+      setDismissed(false);
+    }
+  }, []);
+
+  if (premium || dismissed || pathname.startsWith("/premium")) return null;
+
+  return (
+    <div
+      data-testid="premium-bar"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-sun bg-sun-soft pl-4"
+    >
+      <Link
+        to="/premium"
+        className="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold text-sun-foreground"
+      >
+        <Crown className="size-4 shrink-0" aria-hidden="true" />
+        <span className="truncate">Ver Premium, 29 zł uma vez</span>
+      </Link>
+      <button
+        type="button"
+        aria-label="Fechar aviso do Premium"
+        onClick={() => {
+          setDismissed(true);
+          try {
+            window.sessionStorage.setItem(BAR_KEY, "fechada");
+          } catch {
+            // sem armazenamento, o aviso volta na próxima página
+          }
+        }}
+        className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-sun-foreground/70 hover:text-sun-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        <X className="size-4" aria-hidden="true" />
+      </button>
+    </div>
   );
 }
 
@@ -43,6 +117,7 @@ export function BottomNav() {
       aria-label="Navegação inferior"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
+      <PremiumBar />
       <div className="mx-auto grid max-w-3xl grid-cols-3">
         {nav.map((item) => (
           <Link
@@ -63,7 +138,7 @@ export function BottomNav() {
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto max-w-3xl px-4 pt-10 pb-28 text-center text-xs leading-relaxed text-muted-foreground md:pb-10">
+    <footer className="mx-auto max-w-3xl px-4 pt-10 pb-40 text-center text-xs leading-relaxed text-muted-foreground md:pb-10">
       <p>Polonês Prático para Brasileiros</p>
       <p className="mt-1">
         Ferramenta automática, sem atendimento humano. As pronúncias são aproximadas e os favoritos

@@ -1,4 +1,4 @@
-import type { Category, Phrase } from "./phrases";
+import { normalize, type Category, type Phrase } from "./phrases";
 
 type Row = [pt: string, pl: string, pron: string];
 type RawCategory = { slug: string; name: string; description: string; rows: Row[] };
@@ -21,6 +21,9 @@ const raw: RawCategory[] = [
       ["Onde fica o caixa eletrônico mais próximo?", "Gdzie jest najbliższy bankomat?", "gdjé iést nai-BLIJ-chê ban-KÓ-mat"],
       ["Qual é a taxa de câmbio?", "Jaki jest kurs wymiany?", "IA-ki iést kurs vê-MIA-nê"],
       ["Quero trocar euros por zlotys.", "Chcę wymienić euro na złote.", "rrtse vê-MIÉ-nitch É-u-ro na ZUÓ-te"],
+      ["Quero pedir um cartão de débito.", "Chcę zamówić kartę debetową.", "rrtse za-MU-vitch KAR-te de-be-TÓ-von"],
+      ["Não consigo entrar no aplicativo do banco.", "Nie mogę się zalogować do aplikacji banku.", "nhé MÓ-gue chien za-lo-GÓ-vatch do a-pli-KA-tsii BAN-ku"],
+      ["Preciso de um comprovante da conta.", "Potrzebuję zaświadczenia o posiadaniu konta.", "po-tche-BU-ie za-chviat-TCHÉ-nha o po-cha-DA-nhu KÓN-ta"],
     ],
   },
   {
@@ -40,6 +43,9 @@ const raw: RawCategory[] = [
       ["Onde fica o armário de encomendas (paczkomat) mais próximo?", "Gdzie jest najbliższy paczkomat?", "gdjé iést nai-BLIJ-chê patch-KÓ-mat"],
       ["A encomenda não chegou.", "Paczka nie dotarła.", "PATCH-ka nhé do-TAR-ua"],
       ["A encomenda chegou danificada.", "Paczka przyszła uszkodzona.", "PATCH-ka PCHÊ-chua uch-ko-DZÓ-na"],
+      ["Quero enviar com rastreamento.", "Chcę wysłać z numerem śledzenia.", "rrtse VÊ-suatch z nu-MÉ-rem chle-DZÉ-nha"],
+      ["Preciso preencher algum formulário?", "Czy muszę wypełnić jakiś formularz?", "tchê MU-che vê-PÉU-nitch IA-kich for-MU-laj"],
+      ["Quero devolver esta encomenda.", "Chcę zwrócić tę paczkę.", "rrtse ZVRU-tchitch te PATCH-ke"],
     ],
   },
   {
@@ -59,6 +65,9 @@ const raw: RawCategory[] = [
       ["Quanto custa por mês?", "Ile to kosztuje miesięcznie?", "Í-le to koch-TU-ie mie-CHENTCH-nhe"],
       ["Quando é a reunião de pais?", "Kiedy jest zebranie rodziców?", "KIÉ-dê iést ze-BRA-nhe ro-DJI-tsuf"],
       ["Tem aulas extras de polonês?", "Czy są dodatkowe lekcje polskiego?", "tchê son do-dat-KÓ-ve LÉK-tsie pol-SKIÉ-go"],
+      ["Quais documentos são necessários para a matrícula?", "Jakie dokumenty są potrzebne do zapisu?", "IA-kie do-ku-MÉN-tê son po-TCHÉB-ne do za-PI-su"],
+      ["Como a criança está indo na escola?", "Jak dziecko radzi sobie w szkole?", "iak DJÉ-tsko RA-dji SÓ-bie f CHKÓ-le"],
+      ["Hoje outra pessoa vai buscar a criança.", "Dzisiaj dziecko odbierze ktoś inny.", "DJI-chai DJÉ-tsko od-BIÉ-je ktoch Í-nê"],
     ],
   },
   {
@@ -78,6 +87,73 @@ const raw: RawCategory[] = [
       ["Quero instalar internet em casa.", "Chcę założyć internet w domu.", "rrtse za-UÓ-jêtch in-TÉR-net v DÓ-mu"],
       ["Quero cancelar o contrato.", "Chcę rozwiązać umowę.", "rrtse roz-VION-zatch u-MÓ-ve"],
       ["Posso carregar o celular aqui?", "Czy mogę tu naładować telefon?", "tchê MÓ-gue tu na-ua-DÓ-vatch te-LÉ-fon"],
+      ["Quero manter o meu número.", "Chcę zachować swój numer.", "rrtse za-RRÓ-vatch sfui NU-mer"],
+      ["A internet está muito lenta.", "Internet działa bardzo wolno.", "in-TÉR-net DJA-ua BAR-dzo VÓL-no"],
+      ["Quero uma oferta sem fidelidade.", "Poproszę ofertę bez zobowiązań.", "po-PRÓ-che o-FÉR-te bez zo-bo-VION-zanh"],
+    ],
+  },
+  {
+    slug: "premium-moradia",
+    name: "Moradia e aluguel",
+    description: "Contrato, caução, registro de endereço e saída",
+    rows: [
+      ["Quero assinar o contrato de aluguel.", "Chcę podpisać umowę najmu.", "rrtse pot-PI-satch u-MÓ-ve NAI-mu"],
+      ["Posso pagar a caução em duas parcelas?", "Czy mogę zapłacić kaucję w dwóch ratach?", "tchê MÓ-gue za-PUA-tchitch KAU-tsie v dvurr RA-tarr"],
+      ["Quando a caução é devolvida?", "Kiedy kaucja zostanie zwrócona?", "KIÉ-dê KAU-tsia zos-TA-nhe zvru-TSÓ-na"],
+      ["O aluguel inclui água e aquecimento?", "Czy czynsz obejmuje wodę i ogrzewanie?", "tchê tchênch o-bei-MU-ie VÓ-de i og-je-VA-nhe"],
+      ["Preciso do registro de endereço (meldunek).", "Potrzebuję meldunku.", "po-tche-BU-ie mel-DUN-ku"],
+      ["Qual é o prazo de aviso para sair?", "Jaki jest okres wypowiedzenia?", "IA-ki iést Ó-kres vê-po-vie-DZÉ-nha"],
+      ["Quero encerrar o contrato de aluguel.", "Chcę wypowiedzieć umowę najmu.", "rrtse vê-po-VIÉ-djetch u-MÓ-ve NAI-mu"],
+      ["Onde ficam os medidores?", "Gdzie są liczniki?", "gdjé son litch-NI-ki"],
+      ["Posso ter animal de estimação?", "Czy mogę mieć zwierzę?", "tchê MÓ-gue miétch ZVIÉ-je"],
+    ],
+  },
+  {
+    slug: "premium-saude",
+    name: "Saúde e exames",
+    description: "Encaminhamento, exames, resultados e NFZ",
+    rows: [
+      ["Preciso de um encaminhamento para o especialista.", "Potrzebuję skierowania do specjalisty.", "po-tche-BU-ie skie-ro-VA-nha do spe-tsia-LIS-tê"],
+      ["Quero marcar um exame de sangue.", "Chcę się zapisać na badanie krwi.", "rrtse chien za-PI-satch na ba-DA-nhe krfi"],
+      ["Preciso estar em jejum?", "Czy muszę być na czczo?", "tchê MU-che bêtch na TCHTCHO"],
+      ["Quando ficam prontos os resultados?", "Kiedy będą wyniki?", "KIÉ-dê BEN-don vê-NI-ki"],
+      ["Vim buscar os resultados dos exames.", "Chcę odebrać wyniki badań.", "rrtse o-DÉ-bratch vê-NI-ki BA-danh"],
+      ["Tenho seguro público de saúde (NFZ).", "Mam ubezpieczenie w NFZ.", "mam u-bes-pie-TCHÉ-nhe v en-ef-ZET"],
+      ["Quanto custa a consulta particular?", "Ile kosztuje wizyta prywatna?", "Í-le koch-TU-ie vi-ZÊ-ta prê-VAT-na"],
+      ["Tenho encaminhamento para raio-X.", "Mam skierowanie na rentgen.", "mam skie-ro-VA-nhe na RENT-guen"],
+      ["Preciso renovar a receita.", "Potrzebuję przedłużenia recepty.", "po-tche-BU-ie pche-duu-JÉ-nha re-TSÉP-tê"],
+    ],
+  },
+  {
+    slug: "premium-multas",
+    name: "Transporte e multas",
+    description: "Fiscal, multa, passe mensal e carro guinchado",
+    rows: [
+      ["Tenho uma multa.", "Mam mandat.", "mam MAN-dat"],
+      ["Por que é esta multa?", "Za co jest ten mandat?", "za tso iést ten MAN-dat"],
+      ["Onde posso pagar a multa?", "Gdzie mogę zapłacić mandat?", "gdjé MÓ-gue za-PUA-tchitch MAN-dat"],
+      ["Eu tenho passagem, aqui está.", "Mam bilet, proszę.", "mam BI-let, PRÓ-che"],
+      ["O validador não estava funcionando.", "Kasownik nie działał.", "ka-SÓV-nik nhé DJA-uau"],
+      ["Quero recorrer desta multa.", "Chcę się odwołać od tej kary.", "rrtse chien od-VÓ-uatch ot tei KA-rê"],
+      ["Posso pagar a multa com cartão?", "Czy mogę zapłacić mandat kartą?", "tchê MÓ-gue za-PUA-tchitch MAN-dat KAR-ton"],
+      ["Onde compro o passe mensal?", "Gdzie kupię bilet miesięczny?", "gdjé KU-pie BI-let mie-CHENTCH-nê"],
+      ["Meu carro foi guinchado.", "Mój samochód został odholowany.", "mui sa-MÓ-rrut ZÓS-tau od-rro-lo-VA-nê"],
+    ],
+  },
+  {
+    slug: "premium-entrevista",
+    name: "Trabalho e entrevista",
+    description: "Entrevista, salário, contrato e horas",
+    rows: [
+      ["Tenho uma entrevista de emprego marcada.", "Mam umówioną rozmowę o pracę.", "mam u-mu-VIÓ-non roz-MÓ-ve o PRA-tse"],
+      ["Tenho experiência neste trabalho.", "Mam doświadczenie w tej pracy.", "mam do-chviat-TCHÉ-nhe f tei PRA-tsê"],
+      ["Posso começar imediatamente.", "Mogę zacząć od zaraz.", "MÓ-gue ZA-tchontch od ZA-ras"],
+      ["Qual é o salário líquido?", "Jakie jest wynagrodzenie netto?", "IA-kie iést vê-na-gro-DZÉ-nhe NÉ-to"],
+      ["O contrato é por tempo indeterminado?", "Czy umowa jest na czas nieokreślony?", "tchê u-MÓ-va iést na tchas nhe-o-krech-LÓ-nê"],
+      ["Quantas horas por semana?", "Ile godzin tygodniowo?", "Í-le GÓ-djin tê-god-NHÓ-vo"],
+      ["Posso trabalhar legalmente na Polônia.", "Mogę legalnie pracować w Polsce.", "MÓ-gue le-GAL-nhe pra-TSÓ-vatch f PÓL-stse"],
+      ["Estou aprendendo polonês.", "Uczę się polskiego.", "U-tche chien pol-SKIÉ-go"],
+      ["Quando terei uma resposta?", "Kiedy dostanę odpowiedź?", "KIÉ-dê dos-TA-ne ot-PÓ-vietch"],
     ],
   },
 ];
@@ -198,6 +274,85 @@ const rawDialogues: RawDialogue[] = [
       [YOU, "Czy dostanę zwolnienie lekarskie?", "Vou receber atestado médico?", "tchê dos-TA-ne zvol-NHÉ-nhe le-KAR-skie"],
     ],
   },
+  {
+    id: "dialogo-banco",
+    title: "Abrindo conta no banco",
+    situation: "Você abre uma conta e pergunta sobre a tarifa e o cartão.",
+    lines: [
+      [YOU, "Dzień dobry, chcę otworzyć konto.", "Bom dia, quero abrir uma conta.", "djénh DÓ-brê, rrtse ot-FÓ-jêtch KÓN-to"],
+      ["Atendente", "Poproszę paszport i kartę pobytu.", "O passaporte e o cartão de residência, por favor.", "po-PRÓ-che PACH-port i KAR-te po-BÊ-tu"],
+      [YOU, "Proszę. Czy konto jest bezpłatne?", "Aqui está. A conta é gratuita?", "PRÓ-che. tchê KÓN-to iést bes-PUAT-ne"],
+      ["Atendente", "Tak, przy wpływach tysiąc złotych miesięcznie.", "Sim, com entradas de mil zlotys por mês.", "tak, pchê FPUÊ-varr TÊ-chonts ZUÓ-têrr mie-CHENTCH-nhe"],
+      [YOU, "Czy dostanę kartę od razu?", "Recebo o cartão na hora?", "tchê dos-TA-ne KAR-te od RA-zu"],
+      ["Atendente", "Karta przyjdzie pocztą w ciągu tygodnia.", "O cartão chega pelo correio em até uma semana.", "KAR-ta PCHÊI-dje PÓTCH-ton f TCHON-gu tê-GÓD-nha"],
+    ],
+  },
+  {
+    id: "dialogo-encomenda",
+    title: "Retirando uma encomenda",
+    situation: "Você retira um pacote no correio com o número e um documento.",
+    lines: [
+      [YOU, "Dzień dobry, chcę odebrać paczkę.", "Bom dia, vim retirar uma encomenda.", "djénh DÓ-brê, rrtse o-DÉ-bratch PATCH-ke"],
+      ["Atendente", "Poproszę awizo albo numer przesyłki.", "O aviso ou o número da encomenda, por favor.", "po-PRÓ-che a-VI-zo AL-bo NU-mer pche-SÊU-ki"],
+      [YOU, "Proszę, tu jest numer.", "Aqui está o número.", "PRÓ-che, tu iést NU-mer"],
+      ["Atendente", "Poproszę dokument ze zdjęciem.", "Um documento com foto, por favor.", "po-PRÓ-che do-KU-ment ze ZDIEN-tchem"],
+      [YOU, "Proszę, to mój paszport.", "Aqui está, é o meu passaporte.", "PRÓ-che, to mui PACH-port"],
+      ["Atendente", "Proszę tutaj podpisać.", "Assine aqui, por favor.", "PRÓ-che TU-tai pot-PI-satch"],
+    ],
+  },
+  {
+    id: "dialogo-escola",
+    title: "Matriculando o filho na escola",
+    situation: "Você faz a matrícula na secretaria e pergunta sobre aulas de polonês.",
+    lines: [
+      [YOU, "Dzień dobry, chcę zapisać dziecko do szkoły.", "Bom dia, quero matricular meu filho ou filha na escola.", "djénh DÓ-brê, rrtse za-PI-satch DJÉ-tsko do CHKÓ-uê"],
+      ["Secretária", "Ile dziecko ma lat?", "Quantos anos a criança tem?", "Í-le DJÉ-tsko ma lat"],
+      [YOU, "Osiem lat.", "Oito anos.", "Ó-chem lat"],
+      ["Secretária", "Poproszę akt urodzenia i potwierdzenie adresu.", "A certidão de nascimento e o comprovante de endereço, por favor.", "po-PRÓ-che akt u-ro-DZÉ-nha i po-tfier-DZÉ-nhe a-DRÉ-su"],
+      [YOU, "Dziecko słabo mówi po polsku. Czy są dodatkowe lekcje?", "A criança fala pouco polonês. Tem aulas extras?", "DJÉ-tsko SUA-bo MU-vi po PÓL-sku. tchê son do-dat-KÓ-ve LÉK-tsie"],
+      ["Secretária", "Tak, dwa razy w tygodniu. Lekcje zaczynają się o ósmej.", "Sim, duas vezes por semana. As aulas começam às 8h.", "tak, dva RA-zê f tê-GÓD-nhu. LÉK-tsie za-tchê-NA-ion chien o US-mei"],
+    ],
+  },
+  {
+    id: "dialogo-celular",
+    title: "Contratando um plano de celular",
+    situation: "Você pergunta o preço, os gigas e se existe oferta sem contrato.",
+    lines: [
+      [YOU, "Dzień dobry, szukam abonamentu z internetem.", "Bom dia, procuro um plano com internet.", "djénh DÓ-brê, CHU-kam a-bo-na-MÉN-tu z in-ter-NÉ-tem"],
+      ["Vendedor", "Mamy ofertę za czterdzieści złotych miesięcznie.", "Temos uma oferta de quarenta zlotys por mês.", "MA-mê o-FÉR-te za tchter-DJÉCH-tchi ZUÓ-têrr mie-CHENTCH-nhe"],
+      [YOU, "Ile jest gigabajtów?", "Quantos gigas tem?", "Í-le iést gui-ga-BAI-tuf"],
+      ["Vendedor", "Pięćdziesiąt. Umowa jest na dwa lata.", "Cinquenta. O contrato é de dois anos.", "pientch-DJÉ-chont. u-MÓ-va iést na dva LA-ta"],
+      [YOU, "Czy jest oferta bez umowy?", "Tem oferta sem contrato?", "tchê iést o-FÉR-ta bez u-MÓ-vê"],
+      ["Vendedor", "Tak, na kartę. Poproszę paszport do rejestracji.", "Sim, pré-pago. O passaporte para o registro, por favor.", "tak, na KAR-te. po-PRÓ-che PACH-port do re-ies-TRA-tsii"],
+    ],
+  },
+  {
+    id: "dialogo-problema-apartamento",
+    title: "Problema no apartamento",
+    situation: "Você avisa o proprietário de um defeito e combina a visita do técnico.",
+    lines: [
+      [YOU, "Dzień dobry, mam problem w mieszkaniu.", "Bom dia, estou com um problema no apartamento.", "djénh DÓ-brê, mam PRÓ-blem v miech-KA-nhu"],
+      ["Proprietário", "Co się stało?", "O que aconteceu?", "tso chien STA-uo"],
+      [YOU, "Nie działa ogrzewanie i cieknie kran.", "O aquecimento não funciona e a torneira está pingando.", "nhé DJA-ua og-je-VA-nhe i TCHÉK-nhe kran"],
+      ["Proprietário", "Od kiedy?", "Desde quando?", "ot KIÉ-dê"],
+      [YOU, "Od wczoraj. Kiedy może przyjść fachowiec?", "Desde ontem. Quando o técnico pode vir?", "ot FTCHÓ-rai. KIÉ-dê MÓ-je pchêichtch fa-RRÓ-viets"],
+      ["Proprietário", "Jutro rano, między ósmą a dziesiątą.", "Amanhã de manhã, entre 8h e 10h.", "IÚ-tro RA-no, MIEN-dzê US-mon a dje-CHON-ton"],
+    ],
+  },
+  {
+    id: "dialogo-entrevista",
+    title: "Entrevista de emprego simples",
+    situation: "Você se apresenta, fala da experiência e pergunta sobre o salário.",
+    lines: [
+      ["Entrevistador", "Dzień dobry. Proszę powiedzieć coś o sobie.", "Bom dia. Fale um pouco sobre você.", "djénh DÓ-brê. PRÓ-che po-VIÉ-djetch tsoch o SÓ-bie"],
+      [YOU, "Jestem z Brazylii. Mieszkam w Polsce od roku.", "Sou do Brasil. Moro na Polônia há um ano.", "IÉS-tem z bra-ZÊ-lii. MIÉCH-kam f PÓL-stse od RÓ-ku"],
+      ["Entrevistador", "Proszę opowiedzieć o swoim doświadczeniu.", "Fale sobre a sua experiência.", "PRÓ-che o-po-VIÉ-djetch o SFÓ-im do-chviat-TCHÉ-nhu"],
+      [YOU, "Mam trzy lata doświadczenia w magazynie.", "Tenho três anos de experiência em armazém.", "mam tchê LA-ta do-chviat-TCHÉ-nha v ma-ga-ZÊ-nhe"],
+      ["Entrevistador", "Od kiedy można zacząć pracę?", "A partir de quando pode começar?", "ot KIÉ-dê MÓJ-na ZA-tchontch PRA-tse"],
+      [YOU, "Od poniedziałku. Jakie jest wynagrodzenie?", "A partir de segunda-feira. Qual é o salário?", "ot po-nhe-DJAU-ku. IA-kie iést vê-na-gro-DZÉ-nhe"],
+      ["Entrevistador", "Trzydzieści złotych brutto za godzinę.", "Trinta zlotys brutos por hora.", "tchê-DJÉCH-tchi ZUÓ-têrr BRU-to za go-DJI-ne"],
+    ],
+  },
 ];
 
 export const premiumDialogues: Dialogue[] = rawDialogues.map((d) => ({
@@ -213,3 +368,42 @@ export const premiumDialogues: Dialogue[] = rawDialogues.map((d) => ({
     pron,
   })),
 }));
+
+/** Este diálogo fica aberto para todo mundo, como amostra grátis. */
+export const SAMPLE_DIALOGUE_ID = "dialogo-farmacia";
+
+export function getPremiumCategory(slug: string): Category | undefined {
+  return premiumCategories.find((c) => c.slug === slug);
+}
+
+/** Categoria gratuita em que cada tema Premium aparece como prévia bloqueada. */
+const relatedFree: Record<string, string> = {
+  "premium-banco": "mercado-e-compras",
+  "premium-correios": "reparticao-e-documentos",
+  "premium-moradia": "aluguel-e-casa",
+  "premium-saude": "medico-e-farmacia",
+  "premium-multas": "transporte",
+  "premium-entrevista": "trabalho",
+};
+
+export function premiumForFreeCategory(freeSlug: string): Phrase[] {
+  return premiumCategories
+    .filter((c) => relatedFree[c.slug] === freeSlug)
+    .flatMap((c) => c.phrases);
+}
+
+/** Bloqueado, a busca só olha o português: o polonês escondido não pode ser adivinhado pela busca. */
+export function searchPremiumPhrases(query: string, unlocked: boolean): Phrase[] {
+  const q = normalize(query);
+  if (!q) return [];
+  return premiumPhrases.filter(
+    (p) => normalize(p.pt).includes(q) || (unlocked && normalize(p.pl).includes(q)),
+  );
+}
+
+/** Troca as letras por outras, para a prévia borrada não entregar a frase real na página. */
+export function maskPolish(text: string): string {
+  const filler = "polskiwpraktyce";
+  let i = 0;
+  return text.replace(/\p{L}/gu, () => filler[i++ % filler.length] ?? "a");
+}

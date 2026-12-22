@@ -17,9 +17,18 @@ export function whatsappShareUrl(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
+/** Texto para indicar o app a outra pessoa. */
+export function appShareText(freeCount: number): string {
+  return [
+    "Estou usando o Polonês Prático: frases prontas em polonês com pronúncia para brasileiro ler e áudio.",
+    `São ${freeCount} frases grátis para médico, mercado, transporte, trabalho e documentos na Polônia.`,
+    "",
+    APP_URL,
+  ].join("\n");
+}
+
 /** Usa o compartilhamento do aparelho quando existe; senão abre o WhatsApp com o texto pronto. */
-export async function sharePhrase(phrase: Pick<Phrase, "pt" | "pl" | "pron">) {
-  const text = shareText(phrase);
+async function shareOrWhatsapp(text: string) {
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({ text });
@@ -30,4 +39,12 @@ export async function sharePhrase(phrase: Pick<Phrase, "pt" | "pl" | "pron">) {
     }
   }
   window.open(whatsappShareUrl(text), "_blank", "noopener,noreferrer");
+}
+
+export function sharePhrase(phrase: Pick<Phrase, "pt" | "pl" | "pron">) {
+  return shareOrWhatsapp(shareText(phrase));
+}
+
+export function shareApp(freeCount: number) {
+  return shareOrWhatsapp(appShareText(freeCount));
 }
