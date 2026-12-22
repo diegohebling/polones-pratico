@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Crown, Heart, House, Lock, X } from "lucide-react";
+import { Crown, Heart, House, Lock, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { usePremium } from "@/lib/premium";
@@ -10,6 +10,7 @@ import { LegalLinks } from "./LegalPage";
 const nav = [
   { to: "/", label: "Início", icon: House, exact: true },
   { to: "/favoritos", label: "Favoritos", icon: Heart, exact: false },
+  { to: "/videos", label: "Vídeos", icon: Play, exact: false },
   { to: "/premium", label: "Premium", icon: Crown, exact: false },
 ] as const;
 
@@ -118,7 +119,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <PremiumBar />
-      <div className="mx-auto grid max-w-3xl grid-cols-3">
+      <div className="mx-auto grid max-w-3xl grid-cols-4">
         {nav.map((item) => (
           <Link
             key={item.to}

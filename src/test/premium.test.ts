@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { allPhrases } from "@/data/phrases";
-import { premiumDialogues, premiumPhrases } from "@/data/premium";
+import { premiumDialogues, premiumPhrases, SAMPLE_DIALOGUE_ID } from "@/data/premium";
+import { appVideos, freeVideos, premiumVideos } from "@/data/videos";
 import { activatePremium, isPremiumActive, PREMIUM_BUY_URL } from "@/lib/premium";
 
 describe("premium", () => {
@@ -21,8 +22,11 @@ describe("premium", () => {
     }
   });
 
-  it("o conteúdo Premium tem frases e diálogos completos", () => {
-    expect(premiumPhrases.length).toBeGreaterThan(0);
+  it("o conteúdo Premium tem 96 frases, 12 diálogos e 240 no total", () => {
+    expect(premiumPhrases).toHaveLength(96);
+    expect(premiumDialogues).toHaveLength(12);
+    expect(allPhrases.length + premiumPhrases.length).toBe(240);
+    expect(premiumDialogues.some((d) => d.id === SAMPLE_DIALOGUE_ID)).toBe(true);
     for (const p of premiumPhrases) expect(p.pt && p.pl && p.pron, p.id).toBeTruthy();
     expect(premiumDialogues.length).toBeGreaterThan(0);
     for (const line of premiumDialogues.flatMap((d) => d.lines)) {
@@ -34,5 +38,16 @@ describe("premium", () => {
     expect(isPremiumActive()).toBe(false);
     expect(activatePremium()).toBe(true);
     expect(isPremiumActive()).toBe(true);
+  });
+});
+
+describe("vídeos", () => {
+  it("farmácia é amostra grátis e o resto segue a regra grátis/Premium", () => {
+    expect(appVideos[0]?.youtubeId).toBe("5Q4maefPkZY");
+    expect(appVideos[0]?.free).toBe(true);
+    expect(freeVideos.length).toBeGreaterThanOrEqual(1);
+    expect(freeVideos.length).toBeLessThanOrEqual(2);
+    expect(premiumVideos.length).toBeGreaterThan(0);
+    for (const v of appVideos) expect(v.title && v.phrasePl && v.phrasePt && v.youtubeId).toBeTruthy();
   });
 });

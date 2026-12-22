@@ -82,6 +82,9 @@ function PremiumContentPage() {
         <a href="#dialogos" className={chipClass}>
           Diálogos
         </a>
+        <Link to="/videos" className={chipClass}>
+          Vídeos
+        </Link>
       </nav>
 
       {premiumCategories.map((c) => (

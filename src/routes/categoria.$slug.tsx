@@ -2,8 +2,11 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 import { ArrowLeft, Phone } from "lucide-react";
 
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { LockedPhraseList } from "@/components/LockedPhraseList";
 import { PhraseList } from "@/components/PhraseList";
 import { getCategory } from "@/data/phrases";
+import { premiumForFreeCategory } from "@/data/premium";
+import { usePremium } from "@/lib/premium";
 
 export const Route = createFileRoute("/categoria/$slug")({
   loader: ({ params }) => {
@@ -70,6 +73,7 @@ function CategoryError({ error }: ErrorComponentProps) {
 
 function CategoryPage() {
   const { slug } = Route.useParams();
+  const premium = usePremium();
   const category = getCategory(slug);
   if (!category) return <CategoryNotFound />;
 
@@ -97,6 +101,18 @@ function CategoryPage() {
         Toque na frase para abrir em tela cheia e mostrar para a pessoa.
       </p>
       <PhraseList phrases={category.phrases} />
+      {premiumForFreeCategory(category.slug).length > 0 ? (
+        <section className="mt-8">
+          <h2 className="mb-3 font-display text-xl font-semibold">
+            {premium ? "Mais frases do seu Premium" : "Mais frases no Premium"}
+          </h2>
+          {premium ? (
+            <PhraseList phrases={premiumForFreeCategory(category.slug)} />
+          ) : (
+            <LockedPhraseList phrases={premiumForFreeCategory(category.slug)} />
+          )}
+        </section>
+      ) : null}
     </main>
   );
 }

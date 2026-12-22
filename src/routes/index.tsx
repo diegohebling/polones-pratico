@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Crown, Search, X } from "lucide-react";
+import { ArrowRight, Crown, Play, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { DialogueCard } from "@/components/DialogueCard";
 import { InstallHint } from "@/components/InstallHint";
+import { LockedPhraseList } from "@/components/LockedPhraseList";
 import { PhraseList } from "@/components/PhraseList";
 import {
   allPhrases,
@@ -13,7 +15,7 @@ import {
   searchPhrases,
   type Phrase,
 } from "@/data/phrases";
-import { premiumDialogues, premiumPhrases } from "@/data/premium";
+import { premiumDialogues, premiumPhrases, SAMPLE_DIALOGUE_ID, searchPremiumPhrases } from "@/data/premium";
 import { useFavorites } from "@/lib/favorites";
 import { usePremium } from "@/lib/premium";
 import { useRecents } from "@/lib/recents";
@@ -70,6 +72,7 @@ function Index() {
 
   const query = text.trim();
   const results = query ? searchPhrases(query) : [];
+  const premiumResults = query ? searchPremiumPhrases(query, premium) : [];
 
   // Frases Premium salvas só aparecem enquanto o Premium está ativo neste aparelho.
   const pool = premium ? [...allPhrases, ...premiumPhrases] : allPhrases;
@@ -123,7 +126,8 @@ function Index() {
               <strong className="font-semibold text-primary-foreground">
                 {allPhrases.length} frases grátis
               </strong>{" "}
-              · leia, ouça ou mostre a tela
+              · {allPhrases.length + premiumPhrases.length} no total com o Premium ·{" "}
+              {premiumDialogues.length} diálogos · leia, ouça ou mostre a tela
             </span>
             <Link
               to={premium ? "/premium-conteudo" : "/premium"}
@@ -144,12 +148,27 @@ function Index() {
                 ? `Nenhuma frase encontrada para “${query}”`
                 : `${results.length} ${results.length === 1 ? "frase encontrada" : "frases encontradas"}`}
             </h2>
-            {results.length === 0 ? (
+            {results.length === 0 && premiumResults.length === 0 ? (
               <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
                 Tente uma palavra mais simples, como “médico”, “bilet” ou “conta”.
               </p>
             ) : (
-              <PhraseList phrases={results} showCategory />
+              <>
+                {results.length > 0 ? <PhraseList phrases={results} showCategory /> : null}
+                {premiumResults.length > 0 ? (
+                  <div className="mt-4">
+                    <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-gold">
+                      <Crown className="size-4" aria-hidden="true" />
+                      {premium ? "No seu Premium" : "No Premium, 29 zł uma vez"}
+                    </h3>
+                    {premium ? (
+                      <PhraseList phrases={premiumResults} showCategory />
+                    ) : (
+                      <LockedPhraseList phrases={premiumResults.slice(0, 6)} />
+                    )}
+                  </div>
+                ) : null}
+              </>
             )}
           </section>
         ) : (
@@ -180,6 +199,24 @@ function Index() {
               ) : (
                 <div className="h-48 animate-pulse rounded-2xl bg-muted" />
               )}
+            </section>
+
+            <section className="mt-8" data-testid="home-sample-dialogue">
+              <h2 className="mb-3 font-display text-xl font-semibold">
+                Um diálogo inteiro, grátis
+              </h2>
+              {premiumDialogues
+                .filter((d) => d.id === SAMPLE_DIALOGUE_ID)
+                .map((d) => (
+                  <DialogueCard key={d.id} dialogue={d} badge="Amostra grátis" />
+                ))}
+              <Link
+                to="/videos"
+                className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-border bg-card px-5 py-4 font-medium text-foreground shadow-soft transition-colors hover:border-leaf focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Play className="size-5 text-primary" aria-hidden="true" />
+                Ver os vídeos de frases reais
+              </Link>
             </section>
 
             <InstallHint />
@@ -246,7 +283,7 @@ function Index() {
                   <span className="mt-1 block font-display text-lg font-semibold text-foreground">
                     {premium
                       ? "Abrir as frases extras e os diálogos"
-                      : `Mais ${premiumPhrases.length} frases e ${premiumDialogues.length} diálogos por 29 zł, pagamento único`}
+                      : `${allPhrases.length + premiumPhrases.length} frases no total e ${premiumDialogues.length} diálogos por 29 zł, pagamento único`}
                   </span>
                 </span>
                 <ArrowRight className="size-5 shrink-0 text-sun-foreground" aria-hidden="true" />

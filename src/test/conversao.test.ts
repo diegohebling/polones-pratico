@@ -11,8 +11,8 @@ describe("compartilhar frase", () => {
     const text = shareText(phrase);
     expect(text).toContain("Dziękuję");
     expect(text).toContain("Obrigado");
-    expect(text).toContain("https://polones-pratico.lovable.app");
-    expect(APP_URL).toBe("https://polones-pratico.lovable.app");
+    expect(text).toContain("https://polonespratico.pl");
+    expect(APP_URL).toBe("https://polonespratico.pl");
   });
 
   it("o link do WhatsApp carrega o texto pronto", () => {

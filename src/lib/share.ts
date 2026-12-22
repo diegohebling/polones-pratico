@@ -1,6 +1,6 @@
 import type { Phrase } from "@/data/phrases";
 
-export const APP_URL = "https://polones-pratico.lovable.app";
+export const APP_URL = "https://polonespratico.pl";
 
 /** Texto pronto para enviar: polonês, tradução, pronúncia e o endereço do app. */
 export function shareText(phrase: Pick<Phrase, "pt" | "pl" | "pron">): string {
@@ -47,4 +47,18 @@ export function sharePhrase(phrase: Pick<Phrase, "pt" | "pl" | "pron">) {
 
 export function shareApp(freeCount: number) {
   return shareOrWhatsapp(appShareText(freeCount));
+}
+
+/** Texto pronto para indicar o Premium no WhatsApp, com o total verdadeiro de frases. */
+export function premiumShareText(totalCount: number, freeCount: number): string {
+  return [
+    `Polonês Prático: ${totalCount} frases em polonês para brasileiros na Polônia, com pronúncia para brasileiro ler e áudio.`,
+    `São ${freeCount} frases grátis e o Premium completo custa 29 zł, pagamento único.`,
+    "",
+    APP_URL,
+  ].join("\n");
+}
+
+export function sharePremium(totalCount: number, freeCount: number) {
+  return shareOrWhatsapp(premiumShareText(totalCount, freeCount));
 }
