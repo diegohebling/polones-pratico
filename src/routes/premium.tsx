@@ -1,18 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronDown, Crown, Lock, Minus } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Crown, MessageCircle, Minus, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { DialogueCard } from "@/components/DialogueCard";
 import { LegalLinks } from "@/components/LegalPage";
+import { GoldLock } from "@/components/LockedPhraseList";
 import { allPhrases } from "@/data/phrases";
-import { premiumCategories, premiumDialogues, premiumPhrases } from "@/data/premium";
+import { premiumCategories, premiumDialogues, premiumPhrases, SAMPLE_DIALOGUE_ID } from "@/data/premium";
 import { PREMIUM_BUY_URL, usePremium } from "@/lib/premium";
-import { APP_URL } from "@/lib/share";
+import { APP_URL, sharePremium } from "@/lib/share";
 
 const FREE = allPhrases.length;
 const EXTRA = premiumPhrases.length;
 const DIALOGUES = premiumDialogues.length;
+const TOTAL = FREE + EXTRA;
 
-const title = `Premium: mais ${EXTRA} frases e ${DIALOGUES} diálogos por 29 zł — Polonês Prático`;
+const title = `Premium: ${TOTAL} frases e ${DIALOGUES} diálogos por 29 zł — Polonês Prático`;
 const description = `Premium do Polonês Prático por 29 zł: pagamento único, sem mensalidade, com BLIK, cartão ou Apple Pay. Mais ${EXTRA} frases e ${DIALOGUES} diálogos completos em polonês.`;
 
 export const Route = createFileRoute("/premium")({
@@ -35,8 +38,9 @@ const situations = premiumCategories.map((c) => c.name.toLowerCase()).join(", ")
 
 type Cell = string | boolean;
 const comparison: { label: string; free: Cell; premium: Cell }[] = [
-  { label: "Frases prontas", free: `${FREE}`, premium: `${FREE} + ${EXTRA}` },
-  { label: "Diálogos completos", free: false, premium: `${DIALOGUES}` },
+  { label: "Frases prontas", free: `${FREE}`, premium: `${TOTAL} no total` },
+  { label: "Diálogos completos", free: "1 amostra", premium: `${DIALOGUES}` },
+  { label: "Atualizações futuras incluídas", free: false, premium: true },
   { label: `Novas situações: ${situations}`, free: false, premium: true },
   { label: "Pronúncia para brasileiro ler e áudio", free: true, premium: true },
   { label: "Tela cheia para mostrar à pessoa", free: true, premium: true },
@@ -111,8 +115,12 @@ function PremiumPage() {
             {active ? "Premium ativo neste aparelho" : "Premium"}
           </span>
           <h1 className="mt-4 font-display text-3xl leading-tight font-semibold text-balance sm:text-4xl">
-            Mais {EXTRA} frases e {DIALOGUES} diálogos completos em polonês
+            {TOTAL} frases no total e {DIALOGUES} diálogos completos em polonês
           </h1>
+          <p className="mt-2 text-primary-foreground/85">
+            As {FREE} grátis, mais {EXTRA} frases Premium. Quem compra recebe as próximas frases e
+            diálogos adicionados sem pagar de novo: atualizações incluídas.
+          </p>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
             <span className="font-display text-5xl font-semibold text-sun">29 zł</span>
             <span className="text-primary-foreground/80">pagamento único, sem mensalidade</span>
@@ -188,10 +196,23 @@ function PremiumPage() {
                 </p>
 
                 <h3 className="mt-5 text-sm font-semibold text-foreground">
-                  {DIALOGUES} diálogos completos
+                  Veja um diálogo inteiro, grátis
+                </h3>
+                <div className="mt-2" data-testid="sample-dialogue">
+                  {premiumDialogues
+                    .filter((d) => d.id === SAMPLE_DIALOGUE_ID)
+                    .map((d) => (
+                      <DialogueCard key={d.id} dialogue={d} badge="Amostra grátis" />
+                    ))}
+                </div>
+
+                <h3 className="mt-6 text-sm font-semibold text-foreground">
+                  E mais {DIALOGUES - 1} diálogos completos no Premium
                 </h3>
                 <ul className="mt-2 grid gap-2">
-                  {premiumDialogues.map((d) => (
+                  {premiumDialogues
+                    .filter((d) => d.id !== SAMPLE_DIALOGUE_ID)
+                    .map((d) => (
                     <li
                       key={d.id}
                       className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-background px-4 py-3"
@@ -202,7 +223,7 @@ function PremiumPage() {
                           {d.situation} · {d.lines.length} falas
                         </span>
                       </span>
-                      <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <GoldLock />
                     </li>
                   ))}
                 </ul>
@@ -229,7 +250,7 @@ function PremiumPage() {
                         </span>
                         <span className="sr-only">Frase em polonês bloqueada</span>
                       </span>
-                      <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <GoldLock />
                     </li>
                   ))}
                 </ul>
@@ -258,11 +279,29 @@ function PremiumPage() {
                     Sem assinatura · pague com BLIK ou cartão (Apple Pay também)
                   </span>
                 </a>
-                <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-                  O pagamento é feito na página segura da Stripe. Depois de pagar, você volta para o
-                  app e o Premium é ativado no aparelho usado no pagamento. Não há conta nem login:
-                  o Premium vale para este aparelho e navegador.
+                <p className="mt-4 flex items-start justify-center gap-2 text-center text-sm leading-relaxed text-foreground">
+                  <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>
+                    Pagamento único de 29 zł, sem mensalidade, com BLIK, cartão ou Apple Pay na
+                    página segura da Stripe. Atualizações incluídas. Se algo der errado, veja a{" "}
+                    <Link to="/reembolso" className="font-medium text-primary underline underline-offset-2">
+                      página de reembolso
+                    </Link>
+                    .
+                  </span>
                 </p>
+                <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+                  Depois de pagar, você volta para o app e o Premium é ativado no aparelho usado no
+                  pagamento. Não há conta nem login: o Premium vale para este aparelho e navegador.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void sharePremium(TOTAL, FREE)}
+                  className="mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  Compartilhar no WhatsApp
+                </button>
               </div>
 
               <section className="mt-8">

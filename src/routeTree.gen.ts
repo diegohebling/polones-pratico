@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as FrasesEmPolonesParaBrasileirosRouteImport } from './routes/frases-em-polones-para-brasileiros'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PremiumConteudoRouteImport } from './routes/premium-conteudo'
 import { Route as PremiumSucessoRouteImport } from './routes/premium-sucesso'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ReembolsoRouteImport } from './routes/reembolso'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +31,12 @@ const FavoritosRoute = FavoritosRouteImport.update({
   path: '/favoritos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrasesEmPolonesParaBrasileirosRoute =
+  FrasesEmPolonesParaBrasileirosRouteImport.update({
+    id: '/frases-em-polones-para-brasileiros',
+    path: '/frases-em-polones-para-brasileiros',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PremiumRoute = PremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
@@ -59,6 +67,11 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
   id: '/categoria/$slug',
   path: '/categoria/$slug',
@@ -68,35 +81,41 @@ const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
+  '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
   '/premium-conteudo': typeof PremiumConteudoRoute
   '/premium-sucesso': typeof PremiumSucessoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reembolso': typeof ReembolsoRoute
   '/termos': typeof TermosRoute
+  '/videos': typeof VideosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
+  '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
   '/premium-conteudo': typeof PremiumConteudoRoute
   '/premium-sucesso': typeof PremiumSucessoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reembolso': typeof ReembolsoRoute
   '/termos': typeof TermosRoute
+  '/videos': typeof VideosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/favoritos': typeof FavoritosRoute
+  '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
   '/premium-conteudo': typeof PremiumConteudoRoute
   '/premium-sucesso': typeof PremiumSucessoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reembolso': typeof ReembolsoRoute
   '/termos': typeof TermosRoute
+  '/videos': typeof VideosRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRouteTypes {
@@ -104,46 +123,54 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/favoritos'
+    | '/frases-em-polones-para-brasileiros'
     | '/premium'
     | '/premium-conteudo'
     | '/premium-sucesso'
     | '/privacidade'
     | '/reembolso'
     | '/termos'
+    | '/videos'
     | '/categoria/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/favoritos'
+    | '/frases-em-polones-para-brasileiros'
     | '/premium'
     | '/premium-conteudo'
     | '/premium-sucesso'
     | '/privacidade'
     | '/reembolso'
     | '/termos'
+    | '/videos'
     | '/categoria/$slug'
   id:
     | '__root__'
     | '/'
     | '/favoritos'
+    | '/frases-em-polones-para-brasileiros'
     | '/premium'
     | '/premium-conteudo'
     | '/premium-sucesso'
     | '/privacidade'
     | '/reembolso'
     | '/termos'
+    | '/videos'
     | '/categoria/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritosRoute: typeof FavoritosRoute
+  FrasesEmPolonesParaBrasileirosRoute: typeof FrasesEmPolonesParaBrasileirosRoute
   PremiumRoute: typeof PremiumRoute
   PremiumConteudoRoute: typeof PremiumConteudoRoute
   PremiumSucessoRoute: typeof PremiumSucessoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ReembolsoRoute: typeof ReembolsoRoute
   TermosRoute: typeof TermosRoute
+  VideosRoute: typeof VideosRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
 }
 
@@ -161,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/favoritos'
       fullPath: '/favoritos'
       preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frases-em-polones-para-brasileiros': {
+      id: '/frases-em-polones-para-brasileiros'
+      path: '/frases-em-polones-para-brasileiros'
+      fullPath: '/frases-em-polones-para-brasileiros'
+      preLoaderRoute: typeof FrasesEmPolonesParaBrasileirosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/premium': {
@@ -205,6 +239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categoria/$slug': {
       id: '/categoria/$slug'
       path: '/categoria/$slug'
@@ -218,12 +259,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritosRoute: FavoritosRoute,
+  FrasesEmPolonesParaBrasileirosRoute: FrasesEmPolonesParaBrasileirosRoute,
   PremiumRoute: PremiumRoute,
   PremiumConteudoRoute: PremiumConteudoRoute,
   PremiumSucessoRoute: PremiumSucessoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ReembolsoRoute: ReembolsoRoute,
   TermosRoute: TermosRoute,
+  VideosRoute: VideosRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
 }
 export const routeTree = rootRouteImport
