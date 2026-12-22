@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContaRouteImport } from './routes/conta'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as FrasesEmPolonesParaBrasileirosRouteImport } from './routes/frases-em-polones-para-brasileiros'
 import { Route as PremiumRouteImport } from './routes/premium'
@@ -24,6 +25,11 @@ import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritosRoute = FavoritosRouteImport.update({
@@ -80,6 +86,7 @@ const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/favoritos': typeof FavoritosRoute
   '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/favoritos': typeof FavoritosRoute
   '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
@@ -107,6 +115,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/favoritos': typeof FavoritosRoute
   '/frases-em-polones-para-brasileiros': typeof FrasesEmPolonesParaBrasileirosRoute
   '/premium': typeof PremiumRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/conta'
     | '/favoritos'
     | '/frases-em-polones-para-brasileiros'
     | '/premium'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/conta'
     | '/favoritos'
     | '/frases-em-polones-para-brasileiros'
     | '/premium'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/conta'
     | '/favoritos'
     | '/frases-em-polones-para-brasileiros'
     | '/premium'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContaRoute: typeof ContaRoute
   FavoritosRoute: typeof FavoritosRoute
   FrasesEmPolonesParaBrasileirosRoute: typeof FrasesEmPolonesParaBrasileirosRoute
   PremiumRoute: typeof PremiumRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favoritos': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContaRoute: ContaRoute,
   FavoritosRoute: FavoritosRoute,
   FrasesEmPolonesParaBrasileirosRoute: FrasesEmPolonesParaBrasileirosRoute,
   PremiumRoute: PremiumRoute,

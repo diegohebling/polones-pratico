@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 
+import { handleAuthRequest, type AuthEnv } from "./lib/auth-server";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -49,6 +50,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (new URL(request.url).pathname.startsWith("/api/auth/")) {
+      // No preset Cloudflare do Nitro, os bindings chegam em request.runtime.cloudflare.env.
+      const runtimeEnv = (
+        request as Request & { runtime?: { cloudflare?: { env?: unknown } } }
+      ).runtime?.cloudflare?.env;
+      return handleAuthRequest(request, (runtimeEnv ?? env ?? {}) as AuthEnv);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

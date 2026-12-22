@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 
+import { useAccount } from "./account";
+
 /** Link de pagamento da Stripe (29 zł, pagamento único). Todo botão de compra aponta para cá. */
 export const PREMIUM_BUY_URL = "https://buy.stripe.com/dRmaEX4i833N0PygPJ6Na00";
 
@@ -39,7 +41,10 @@ function subscribe(listener: () => void) {
 }
 
 export function usePremium(): boolean {
-  return useSyncExternalStore(subscribe, isPremiumActive, () => false);
+  const local = useSyncExternalStore(subscribe, isPremiumActive, () => false);
+  const account = useAccount();
+  // Premium da conta (qualquer aparelho) ou desbloqueio local de quem já comprou.
+  return local || account?.premium === true;
 }
 
 const noop = () => () => {};

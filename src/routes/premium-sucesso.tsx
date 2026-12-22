@@ -73,8 +73,13 @@ function PremiumSuccessPage() {
             envia o recibo para o e-mail informado no pagamento.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            O Premium não fica ligado a uma conta: ele vale no aparelho usado depois do pagamento.
-            Se você apagar os dados do navegador, a ativação deixa de aparecer.
+            Para não perder o Premium ao trocar de aparelho, crie sua conta com o mesmo e-mail do
+            pagamento e ative na conta.
+          </p>
+          <p className="mt-3">
+            <Link to="/conta" className="font-semibold underline">
+              Guardar o Premium na minha conta
+            </Link>
           </p>
           {status === "ok" ? (
             <Link

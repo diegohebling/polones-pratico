@@ -34,6 +34,6 @@ use the editor.
 - Phrase content lives in `src/data/phrases.ts` as plain data (no React, no icons); category icons map by slug in `src/components/CategoryIcon.tsx`. Why: data stays testable and reusable.
 - Favorites are browser-only (`src/lib/favorites.ts`, localStorage through `useSyncExternalStore`); no backend, no accounts. Why: the app must work without sign-in.
 - Anything depending on the device (date, localStorage, speechSynthesis) runs after hydration or in event handlers. Why: pages are server-rendered.
-- Premium is bought through the Stripe Payment Link in `src/lib/premium.ts` and unlocked by a device-local flag set on `/premium-sucesso`; no Stripe secret, no server check, and free phrases in `src/data/phrases.ts` are never gated. Why: the owner chose a no-backend, no-account sale.
+- Premium is bought through the Stripe Payment Link in `src/lib/premium.ts`. Since 2026-12-22 the owner approved accounts: email+password login (`src/lib/auth-server.ts`, Cloudflare D1, free tiers) with Premium tied to the account, verified server-side against Stripe when `STRIPE_SECRET_KEY` is set; the device-local flag from `/premium-sucesso` stays as fallback, free phrases are never gated, and free use never requires login.
 - Home-screen install is manifest-only (`public/manifest.webmanifest` + icons in `public/`); no service worker. Why: the owner wants install without risking stale or broken loading.
 - Recently viewed phrases (`src/lib/recents.ts`) and the install hint flag are browser-only, like favorites. Why: no accounts, no backend.

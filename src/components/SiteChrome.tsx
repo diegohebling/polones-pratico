@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Crown, Heart, House, Lock, Play, X } from "lucide-react";
+import { Crown, Heart, House, Lock, Play, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { usePremium } from "@/lib/premium";
@@ -19,7 +19,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto grid h-14 max-w-3xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:grid-cols-[minmax(0,1fr)_auto_auto]">
+      <div className="mx-auto grid h-14 max-w-3xl grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 px-4 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:gap-3">
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
           <span className="truncate font-display text-lg font-semibold text-foreground">
@@ -41,6 +41,14 @@ export function SiteHeader() {
               </Link>
             ))}
         </nav>
+        <Link
+          to="/conta"
+          aria-label="Minha conta"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-semibold transition-colors hover:bg-accent"
+        >
+          <UserRound className="size-3.5" aria-hidden="true" />
+          Conta
+        </Link>
         <Link
           to={premium ? "/premium-conteudo" : "/premium"}
           data-testid="premium-badge"
