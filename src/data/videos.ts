@@ -46,6 +46,14 @@ export const appVideos: AppVideo[] = [
     phrasePt: "Bom dia, gostaria de tirar o número PESEL. Quais documentos são necessários?",
     free: false,
   },
+  {
+    id: "video-farmacia-mais-proxima",
+    slug: "farmacia-mais-proxima",
+    title: "Na rua: farmácia mais próxima",
+    phrasePl: "Gdzie jest najbliższa apteka?",
+    phrasePt: "Onde fica a farmácia mais próxima?",
+    free: false,
+  },
 ];
 
 export const freeVideos = appVideos.filter((v) => v.free);
