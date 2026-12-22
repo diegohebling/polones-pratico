@@ -3,7 +3,7 @@ import { Crown, Play } from "lucide-react";
 
 import { GoldLock } from "@/components/LockedPhraseList";
 import { appVideos, type AppVideo } from "@/data/videos";
-import { usePremium } from "@/lib/premium";
+import { useAccount } from "@/lib/account";
 import { APP_URL } from "@/lib/share";
 
 const title = "Vídeos de polonês para brasileiros — Polonês Prático";
@@ -30,13 +30,14 @@ function VideoEmbed({ video }: { video: AppVideo }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
       <div className="aspect-[9/16] max-h-[560px] w-full bg-black">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+        <video
+          src={`/api/videos/${video.slug}.mp4`}
+          poster={`/api/videos/${video.slug}.jpg`}
           title={video.title}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="h-full w-full border-0"
+          controls
+          playsInline
+          preload="metadata"
+          className="h-full w-full"
         />
       </div>
       <div className="px-4 py-3">
@@ -83,14 +84,13 @@ function LockedVideo({ video }: { video: AppVideo }) {
 }
 
 function VideosPage() {
-  const premium = usePremium();
+  const premium = useAccount()?.premium === true;
 
   return (
     <main className="mx-auto max-w-3xl px-4 pt-8">
       <h1 className="font-display text-3xl font-semibold">Vídeos</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Frases reais em vídeo curto, do jeito que acontece na Polônia. As amostras são grátis; o
-        resto abre com o Premium.
+        Frases reais em vídeo curto, do jeito que acontece na Polônia. A amostra é grátis; o resto abre com o Premium na sua conta, sem propaganda no final.
       </p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">

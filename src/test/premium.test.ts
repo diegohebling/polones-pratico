@@ -43,11 +43,11 @@ describe("premium", () => {
 
 describe("vídeos", () => {
   it("farmácia é amostra grátis e o resto segue a regra grátis/Premium", () => {
-    expect(appVideos[0]?.youtubeId).toBe("5Q4maefPkZY");
+    expect(appVideos[0]?.slug).toBe("farmacia-dor-de-garganta");
     expect(appVideos[0]?.free).toBe(true);
     expect(freeVideos.length).toBeGreaterThanOrEqual(1);
     expect(freeVideos.length).toBeLessThanOrEqual(2);
     expect(premiumVideos.length).toBeGreaterThan(0);
-    for (const v of appVideos) expect(v.title && v.phrasePl && v.phrasePt && v.youtubeId).toBeTruthy();
+    for (const v of appVideos) expect(v.title && v.phrasePl && v.phrasePt && v.slug).toBeTruthy();
   });
 });

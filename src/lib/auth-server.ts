@@ -81,7 +81,7 @@ async function createSession(db: D1Like, userId: string): Promise<string> {
   return token;
 }
 
-async function currentUser(db: D1Like, request: Request): Promise<UserRow | null> {
+export async function currentUser(db: D1Like, request: Request): Promise<UserRow | null> {
   const cookie = request.headers.get("cookie") ?? "";
   const match = cookie.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   if (!match) return null;
