@@ -27,22 +27,26 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: item.exact }}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              activeProps={{ className: "bg-secondary text-secondary-foreground" }}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav
+            .filter((item) => item.to !== "/premium")
+            .map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                activeOptions={{ exact: item.exact }}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                activeProps={{ className: "bg-secondary text-secondary-foreground" }}
+              >
+                {item.label}
+              </Link>
+            ))}
         </nav>
         <Link
           to={premium ? "/premium-conteudo" : "/premium"}
           data-testid="premium-badge"
-          aria-label={premium ? "Premium ativo: abrir conteúdo Premium" : "Premium bloqueado: ver o Premium"}
+          aria-label={
+            premium ? "Premium ativo: abrir conteúdo Premium" : "Premium bloqueado: ver o Premium"
+          }
           className={cn(
             "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
             premium
