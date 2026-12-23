@@ -6,6 +6,7 @@ import { useFavorites } from "@/lib/favorites";
 
 import { PhraseCard } from "./PhraseCard";
 import { ShowMode } from "./ShowMode";
+import { VoicePicker } from "./VoicePicker";
 
 export function PhraseList({
   phrases,
@@ -20,6 +21,9 @@ export function PhraseList({
 
   return (
     <>
+      <div className="mb-3">
+        <VoicePicker />
+      </div>
       <ul className="grid gap-3">
         {phrases.map((phrase) => {
           const categoryName = showCategory

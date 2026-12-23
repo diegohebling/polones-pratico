@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { handleAuthRequest, type AuthEnv } from "./lib/auth-server";
 import { handleVideoRequest, type VideosEnv } from "./lib/videos-server";
+import { handleAudioRequest, type AudioEnv } from "./lib/audio-server";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -52,15 +53,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const pathname = new URL(request.url).pathname;
-    if (pathname.startsWith("/api/auth/") || pathname.startsWith("/api/videos/")) {
+    if (
+      pathname.startsWith("/api/auth/") ||
+      pathname.startsWith("/api/videos/") ||
+      pathname.startsWith("/api/audio/")
+    ) {
       // No preset Cloudflare do Nitro, os bindings chegam em request.runtime.cloudflare.env.
       const runtimeEnv = (
         request as Request & { runtime?: { cloudflare?: { env?: unknown } } }
       ).runtime?.cloudflare?.env;
-      const serverEnv = (runtimeEnv ?? env ?? {}) as VideosEnv;
-      return pathname.startsWith("/api/videos/")
-        ? handleVideoRequest(request, serverEnv)
-        : handleAuthRequest(request, serverEnv);
+      const serverEnv = (runtimeEnv ?? env ?? {}) as VideosEnv & AudioEnv;
+      if (pathname.startsWith("/api/videos/")) return handleVideoRequest(request, serverEnv);
+      if (pathname.startsWith("/api/audio/")) return handleAudioRequest(request, serverEnv);
+      return handleAuthRequest(request, serverEnv);
     }
     try {
       const handler = await getServerEntry();

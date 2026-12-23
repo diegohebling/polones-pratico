@@ -2,7 +2,8 @@ import { ArrowRight, ListOrdered, RotateCcw, Volume2 } from "lucide-react";
 import { useState } from "react";
 
 import type { Dialogue } from "@/data/premium";
-import { speakPolish } from "@/lib/speech";
+import { getMyVoice, oppositeVoice, speakPolish } from "@/lib/speech";
+import { VoicePicker } from "./VoicePicker";
 import { cn } from "@/lib/utils";
 
 const pillClass =
@@ -16,10 +17,15 @@ export function DialogueCard({ dialogue, badge }: { dialogue: Dialogue; badge?: 
   const lines = guided ? dialogue.lines.slice(0, step + 1) : dialogue.lines;
   const finished = guided && step === total - 1;
 
+  const voiceFor = (isYou: boolean) => {
+    const mine = getMyVoice();
+    return isYou ? mine : oppositeVoice(mine);
+  };
+
   const goTo = (index: number) => {
     setStep(index);
     const line = dialogue.lines[index];
-    if (line) speakPolish(line.pl);
+    if (line) speakPolish(line.pl, voiceFor(line.isYou));
   };
 
   return (
@@ -35,6 +41,9 @@ export function DialogueCard({ dialogue, badge }: { dialogue: Dialogue; badge?: 
         ) : null}
         <h3 className="font-display text-lg font-semibold">{dialogue.title}</h3>
         <p className="text-sm text-muted-foreground">{dialogue.situation}</p>
+        <div className="mt-3">
+          <VoicePicker />
+        </div>
         <button
           type="button"
           onClick={() => (guided ? setStep(null) : goTo(0))}
@@ -84,7 +93,7 @@ export function DialogueCard({ dialogue, badge }: { dialogue: Dialogue; badge?: 
             </div>
             <button
               type="button"
-              onClick={() => speakPolish(line.pl)}
+              onClick={() => speakPolish(line.pl, voiceFor(line.isYou))}
               aria-label={`Ouvir: ${line.pl}`}
               className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-card text-primary transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
