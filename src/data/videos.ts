@@ -54,6 +54,22 @@ export const appVideos: AppVideo[] = [
     phrasePt: "Onde fica a farmácia mais próxima?",
     free: false,
   },
+  {
+    id: "video-conta-restaurante",
+    slug: "conta-restaurante",
+    title: "No restaurante: pedir a conta",
+    phrasePl: "Poproszę rachunek.",
+    phrasePt: "A conta, por favor.",
+    free: false,
+  },
+  {
+    id: "video-wesolych-swiat",
+    slug: "wesolych-swiat",
+    title: "Natal: desejar Feliz Natal",
+    phrasePl: "Wesołych Świąt!",
+    phrasePt: "Feliz Natal!",
+    free: false,
+  },
 ];
 
 export const freeVideos = appVideos.filter((v) => v.free);
