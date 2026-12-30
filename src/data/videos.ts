@@ -70,6 +70,14 @@ export const appVideos: AppVideo[] = [
     phrasePt: "Feliz Natal!",
     free: false,
   },
+  {
+    id: "video-dor-preciso-de-medico",
+    slug: "dor-preciso-de-medico",
+    title: "No médico: estou com dor",
+    phrasePl: "Bardzo mnie boli. Potrzebuję lekarza.",
+    phrasePt: "Está doendo muito. Preciso de um médico.",
+    free: false,
+  },
 ];
 
 export const freeVideos = appVideos.filter((v) => v.free);
