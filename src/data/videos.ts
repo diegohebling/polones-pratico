@@ -78,6 +78,14 @@ export const appVideos: AppVideo[] = [
     phrasePt: "Está doendo muito. Preciso de um médico.",
     free: false,
   },
+  {
+    id: "video-feliz-ano-novo",
+    slug: "feliz-ano-novo",
+    title: "Ano Novo: desejar Feliz Ano Novo",
+    phrasePl: "Szczęśliwego Nowego Roku",
+    phrasePt: "Feliz Ano Novo",
+    free: false,
+  },
 ];
 
 export const freeVideos = appVideos.filter((v) => v.free);
